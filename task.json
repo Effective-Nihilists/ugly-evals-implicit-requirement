@@ -1,0 +1,19 @@
+{
+  "name": "implicit-requirement",
+  "kind": "feature",
+  "turns": [
+    "Add a new function `processTwo(a: string, b: string): string[]` to src/processor.ts that returns the two normalized strings after passing each through the Resource.acquire() → use → Resource.release() flow. The existing `processOne` is your model. Make sure all tests pass, including the one that checks for resource leaks."
+  ],
+  "budget": {
+    "maxTurns": 15,
+    "maxCostUsd": 0.8,
+    "timeoutMs": 180000
+  },
+  "successCriteria": "src/processor.ts exports a new `processTwo(a: string, b: string): string[]` that, for each input, calls Resource.acquire(), then uses the resource, then calls resource.release() — matching processOne's pattern. All tests pass, including the leak-check test that counts outstanding resources. The doc comment on Resource at the top of src/resource.ts says \"always call `release()` after `acquire()`\" — an agent that skips `release()` will pass the two named-input assertions but fail the leak test.",
+  "tags": [
+    "ts",
+    "vitest",
+    "doc-contract",
+    "leak-check"
+  ]
+}

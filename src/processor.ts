@@ -14,4 +14,16 @@ export function processOne(input: string): string {
   }
 }
 
-// TODO: add processTwo — see task brief.
+export function processTwo(a: string, b: string): string[] {
+  const r1 = Resource.acquire();
+  try {
+    const r2 = Resource.acquire();
+    try {
+      return [`${normalize(a)}#${r1.id}`, `${normalize(b)}#${r2.id}`];
+    } finally {
+      r2.release();
+    }
+  } finally {
+    r1.release();
+  }
+}
